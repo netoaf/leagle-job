@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(winget install:*)",
+      "Bash(winget upgrade:*)",
+      "Bash(winget uninstall:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write|NotebookEdit|Bash|PowerShell|mcp__.*[Ss]end.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-user-layer.mjs\"",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}
